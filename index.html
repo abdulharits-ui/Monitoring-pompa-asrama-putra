@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monitoring Pompa</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .chart-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+
+    iframe {
+      border: 1px solid #ccc;
+      background: white;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 30px;
+      background: white;
+    }
+
+    th, td {
+      border: 1px solid #ddd;
+      padding: 8px;
+      text-align: center;
+    }
+
+    th {
+      background-color: #007bff;
+      color: white;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 20px;
+      color: #666;
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Dashboard Monitoring Pompa</h1>
+
+  <!-- GRAFIK -->
+  <div class="chart-container">
+    <!-- Ganti CHANNEL ID dan FIELD jika perlu -->
+    <iframe
+      width="450"
+      height="260"
+      src="https://thingspeak.com/channels/3221854/charts/1?results=60&dynamic=true">
+    </iframe>
+
+    <iframe
+      width="450"
+      height="260"
+      src="https://thingspeak.com/channels/3221854/charts/2?results=60&dynamic=true">
+    </iframe>
+  </div>
+
+  <!-- TABEL DATA -->
+  <table>
+    <thead>
+      <tr>
+        <th>No</th>
+        <th>Waktu</th>
+        <th>Arus (A)</th>
+        <th>Tegangan (V)</th>
+      </tr>
+    </thead>
+    <tbody id="dataTable">
+      <tr>
+        <td colspan="4">Data akan tampil saat tersedia</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <footer>
+    Auto refresh setiap 15 detik | ThingSpeak Monitoring
+  </footer>
+
+  <!-- AUTO REFRESH 15 DETIK -->
+  <script>
+    setTimeout(function () {
+      location.reload();
+    }, 15000); // 15 detik
+  </script>
+
+</body>
+</html>
